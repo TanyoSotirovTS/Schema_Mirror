@@ -1,0 +1,17 @@
+[project]
+name = "local-schema-mirror"
+version = "0.1.0"
+description = "Mirror dbt source tables from Snowflake into a local DuckDB database for Claude MCP introspection."
+requires-python = ">=3.11"
+dependencies = [
+    "duckdb>=1.1.0",
+    "snowflake-connector-python[pandas,secure-local-storage]>=3.10.0",
+    "click>=8.1.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+sync-to-duckdb = "sync_to_duckdb:main"
+
+[tool.uv]
+dev-dependencies = []

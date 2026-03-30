@@ -1,0 +1,43 @@
+{
+    // Copy this file to .vscode/tasks.json in any dbt project root.
+    // Set MIRROR_SCRIPT to the absolute path of sync_to_duckdb.py on your machine.
+    // Ctrl+Shift+B runs the full compile + sync chain.
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "dbt compile",
+            "type": "shell",
+            "command": "dbt compile",
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Sync schema to DuckDB",
+            "type": "shell",
+            // Adjust python path if using a venv or uv
+            // Add --limit 0 for full load, or --schema-only for structure only
+            "command": "python ${config:mirror.scriptPath} --limit 10000",
+            "group": "build",
+            "dependsOn": "dbt compile",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "dbt compile + sync to DuckDB",
+            "dependsOn": ["dbt compile", "Sync schema to DuckDB"],
+            "dependsOrder": "sequence",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        }
+    ]
+}
